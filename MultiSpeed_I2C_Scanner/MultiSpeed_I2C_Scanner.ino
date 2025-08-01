@@ -1,12 +1,10 @@
 /*
   Multi‑Speed I2C Scanner
 
-  This Arduino sketch performs non‑blocking I²C bus detection at multiple speeds 
+  This Arduino sketch scans the I²C bus at multiple speeds and identify connected devices
   (100 kHz, 400 kHz, and 1 MHz), using optional custom SDA/SCL pins.
     • Scans each address (0x03–0x77) at defined bus speeds.
     • Device recognition based on popular IC/module names.
-    • Automatic scans every 5 seconds, with a manual override: press 'S' or 's' via Serial Monitor.
-    • Works across Arduino-compatible boards that support `Wire.setClock()`.
 */
 
 
@@ -61,8 +59,7 @@ const char* identifyDevice(uint8_t addr) {
 
 void setup() {
   Serial.begin(115200);
-  while (!Serial)
-    ;
+  while (!Serial);
   Serial.println("\nMulti‑Speed I2C Scanner\n");
   scheduleScan();  // start the initial scan timer
 }
